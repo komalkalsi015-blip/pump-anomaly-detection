@@ -1,0 +1,10 @@
+,Model,F1,Precision,Recall,FAR %,MAR %
+other,Isolation Forest,0.748,0.614,0.957,73.991,4.332
+valve1,Isolation Forest,0.816,0.845,0.788,16.691,21.161
+valve2,Isolation Forest,0.816,0.823,0.810,22.764,18.984
+other,PCA (T² + Q),0.780,0.677,0.920,53.852,8.037
+valve1,PCA (T² + Q),0.818,0.872,0.769,12.962,23.087
+valve2,PCA (T² + Q),0.723,0.766,0.684,27.178,31.640
+other,LSTM Autoencoder,0.750,0.627,0.931,67.975,6.872
+valve1,LSTM Autoencoder,0.742,0.690,0.801,41.521,19.851
+valve2,LSTM Autoencoder,0.738,0.678,0.810,50.058,18.984

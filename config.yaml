@@ -1,0 +1,53 @@
+# Project settings. Change values here, not inside the code.
+# Read by src/config.py; every script and the app use these values.
+
+paths:
+  original_data: data/original      # SKAB files, unchanged
+  processed_data: data/processed    # calibrated runs written by `python -m src.preprocess`
+  models: models                    # trained detectors + thresholds.json
+  results: models/results           # metrics.csv, per_group.csv, split.json
+  figures: models/figures           # figures for the README and report
+
+dataset:
+  source_url: https://github.com/waico/SKAB
+  raw_base_url: https://raw.githubusercontent.com/waico/SKAB/master/data/
+  # The eight sensor channels on the SKAB water-pump testbed, with short labels.
+  sensors:
+    Accelerometer1RMS: Vibration 1
+    Accelerometer2RMS: Vibration 2
+    Current: Current
+    Pressure: Pressure
+    Temperature: Motor temp
+    Thermocouple: Fluid temp
+    Voltage: Voltage
+    Volume Flow RateRMS: Flow rate
+  fault_groups: [valve1, valve2, other]
+  # In other/2 the fault starts after 104 s, inside the calibration window,
+  # so "the first 400 s are normal" does not hold. Found by
+  # tests/test_pipeline.py::test_calibration_window_is_normal.
+  excluded_runs: [other/2]
+
+preprocessing:
+  calibration_rows: 400        # first seconds of each run treated as normal (SKAB convention)
+  scale_floor_fraction: 0.25   # min scale = this x sensor std in the anomaly-free run
+  roll_windows: [5, 30]        # rolling mean/std windows in seconds
+
+decision:
+  score_smoothing: 10          # rolling median over this many seconds
+  validation_every: 3          # every 3rd experiment is a validation run, the rest are test runs
+
+isolation_forest:
+  n_estimators: 300
+
+pca:
+  explained_variance: 0.90
+
+lstm_autoencoder:
+  seq_len: 30                  # seconds of history per window
+  hidden: 32
+  latent: 16
+  epochs: 15
+  batch_size: 128
+  learning_rate: 0.001
+
+random_state: 42

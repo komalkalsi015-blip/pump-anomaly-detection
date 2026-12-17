@@ -174,7 +174,7 @@ def results_tab():
         return
     table = pd.read_csv(mfile, index_col=0)
     st.dataframe(table[["F1", "Precision", "Recall", "FAR %", "MAR %"]].style.format("{:.3f}")
-                 .highlight_max(subset=["F1"], color="#cde9d6"), width="stretch")
+                 .highlight_max(subset=["F1"], props="background-color:#cde9d6; color:black; font-weight:bold""), width="stretch")
     st.caption("FAR = false alarm rate, MAR = missed alarm rate. 'Always alarm' is a trivial baseline every model must beat.")
     for fig in ["model_comparison.png", "f1_per_group.png", "example_run.png"]:
         path = config.FIGURE_DIR / fig

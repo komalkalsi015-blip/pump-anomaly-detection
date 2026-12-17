@@ -4,7 +4,7 @@ M516 Business Project in Big Data & AI, Gisma University of Applied Sciences.
 
 | | |
 | --- | --- |
-| **Author** | Komal (student ID: GH1042709) |
+| **Author** | Komal Kalsi (Student ID: GH1042709) |
 | **Demo video** | `ADD-YOUR-VIDEO-LINK` |
 | **Repository** | https://github.com/komalkalsi015-blip/pump-anomaly-detection |
 | **Dataset** | SKAB, https://github.com/waico/SKAB (GPL-3.0) |

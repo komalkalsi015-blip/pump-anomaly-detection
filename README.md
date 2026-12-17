@@ -6,7 +6,7 @@ M516 Business Project in Big Data & AI, Gisma University of Applied Sciences.
 | --- | --- |
 | **Author** | Komal (student ID: `ADD-YOUR-ID`) |
 | **Demo video** | `ADD-YOUR-VIDEO-LINK` |
-| **Repository** | `ADD-YOUR-GITHUB-LINK` |
+| **Repository** | `https://github.com/komalkalsi015-blip/pump-anomaly-detection` |
 | **Dataset** | SKAB, https://github.com/waico/SKAB (GPL-3.0) |
 
 A monitoring system for an industrial water pump. It learns what normal operation looks like from 8 sensors (vibration, current, pressure, temperatures, voltage, flow), raises an alarm when the readings stop fitting that pattern, and names the sensor that caused the alarm. Three detectors are compared: Isolation Forest, PCA with Hotelling's T² and Q statistics, and an LSTM autoencoder. A Streamlit app replays experiments second by second as if the data were arriving live.
